@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プロキシ印刷（2L×4枚）</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         margin: 0; padding: 20px; line-height: 1.6; max-width: 760px; margin-inline: auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .muted { opacity: .72; font-size: .92rem; }
+  .preview { width: 100%; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); display: block; margin: 14px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .dl { display: block; text-align: center; text-decoration: none; padding: 14px 10px;
+        border-radius: 12px; border: 1px solid rgba(127,127,127,.4); font-weight: 600; }
+  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(127,127,127,.3); margin: 12px 0; }
+  .warn { color: #c2410c; font-weight: 600; }
+  code { font-size: .95em; }
+</style>
+</head>
+<body>
+<h1>プロキシ印刷：2L判 4枚</h1>
+<p class="muted">images/ に置いた 4 枚を並べて、2L判（127×178mm・300dpi = 1500×2102px）に合わせた印刷用ファイルです。</p>
+
+<div id="status" class="card">読み込み中…</div>
+<img id="preview" class="preview" alt="2×2のプレビュー" style="display:none">
+
+<div class="grid">
+  <a class="dl" id="d1" href="out/print_1.jpg" download>1 左上 を保存</a>
+  <a class="dl" id="d2" href="out/print_2.jpg" download>2 右上 を保存</a>
+  <a class="dl" id="d3" href="out/print_3.jpg" download>3 左下 を保存</a>
+  <a class="dl" id="d4" href="out/print_4.jpg" download>4 右下 を保存</a>
+</div>
+<p class="muted">iPhone/iPad ではボタンをタップするとダウンロード →「写真」に保存できます。コンビニのプリントアプリではサイズ「2L判」・フチなしを選んでください。</p>
+
+<div class="card" id="report"></div>
+
+<script>
+const t = Date.now();
+fetch('out/report.json?t=' + t, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(rep => {
+  const st = document.getElementById('status');
+  if (!rep) {
+    st.textContent = 'まだ画像がありません。images/ に 1〜4 の名前で画像を入れると、自動で作成されます。';
+    return;
+  }
+  st.innerHTML = `作成済み：<b>${rep.paper}（${rep.paper_mm[0]}×${rep.paper_mm[1]}mm）</b> / ${rep.output_px[0]}×${rep.output_px[1]}px（${rep.dpi}dpi）`;
+  const img = document.getElementById('preview');
+  img.src = 'out/preview.jpg?t=' + t;
+  img.style.display = 'block';
+  ['1','2','3','4'].forEach((n, i) => {
+    document.getElementById('d' + n).href = 'out/print_' + n + '.jpg?t=' + t;
+  });
+  const rows = rep.quadrants.map(q => {
+    const mm = [q.crop_if_cover.left_mm, q.crop_if_cover.top_mm, q.crop_if_cover.right_mm, q.crop_if_cover.bottom_mm];
+    const maxCrop = Math.max(...mm);
+    const up = q.upscaled ? ' <span class="warn">拡大されているので粗くなります</span>' : '';
+    return `<div>${q.index} ${q.position}：<code>${q.source}</code>（${q.source_px[0]}×${q.source_px[1]}px）` +
+           ` 切り落とし 左${mm[0]} 上${mm[1]} 右${mm[2]} 下${mm[3]}mm${maxCrop >= 3 ? ' <span class="warn">（切り落としが大きめ）</span>' : ''}${up}</div>`;
+  }).join('');
+  document.getElementById('report').innerHTML = rows;
+}).catch(() => {
+  document.getElementById('status').textContent = 'まだ画像がありません。images/ に 1〜4 の名前で画像を入れると、自動で作成されます。';
+});
+</script>
+</body>
+</html>
