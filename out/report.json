@@ -5,89 +5,647 @@
     178.0
   ],
   "dpi": 300,
-  "output_px": [
-    1500,
-    2102
-  ],
-  "content_px": [
-    1500,
-    2102
-  ],
-  "cell_px": [
-    750,
-    1051
-  ],
-  "margin_mm": 0.0,
   "layout": "2x2",
-  "output": "print.jpg",
-  "quadrants": [
+  "variants": [
     {
-      "index": 1,
-      "position": "左上",
-      "source": "1.jpg",
-      "source_px": [
-        1260,
-        1760
+      "id": "1",
+      "label": "左右1mm・上下2mm",
+      "paper": "2L",
+      "paper_mm": [
+        127.0,
+        178.0
       ],
-      "scale": 0.6,
-      "upscaled": false,
-      "crop_if_cover": {
-        "left_mm": 0.1,
-        "top_mm": 0.0,
-        "right_mm": 0.1,
-        "bottom_mm": 0.0
-      }
+      "dpi": 300,
+      "output_px": [
+        1500,
+        2102
+      ],
+      "margins_mm": {
+        "left": 1,
+        "right": 1,
+        "top": 2,
+        "bottom": 2
+      },
+      "card_mm": [
+        62.5,
+        87.0
+      ],
+      "output": "print_1.jpg",
+      "preview": "preview_1.jpg",
+      "quadrants": [
+        {
+          "index": 1,
+          "position": "左上",
+          "source": "1.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.59,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            738,
+            1027
+          ],
+          "card_mm": [
+            62.5,
+            87.0
+          ]
+        },
+        {
+          "index": 2,
+          "position": "右上",
+          "source": "2.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.59,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            738,
+            1027
+          ],
+          "card_mm": [
+            62.5,
+            87.0
+          ]
+        },
+        {
+          "index": 3,
+          "position": "左下",
+          "source": "3.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.59,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            738,
+            1027
+          ],
+          "card_mm": [
+            62.5,
+            87.0
+          ]
+        },
+        {
+          "index": 4,
+          "position": "右下",
+          "source": "4.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.59,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            738,
+            1027
+          ],
+          "card_mm": [
+            62.5,
+            87.0
+          ]
+        }
+      ]
     },
     {
-      "index": 2,
-      "position": "右上",
-      "source": "2.jpg",
-      "source_px": [
-        1260,
-        1760
+      "id": "2",
+      "label": "左右2mm・上下3mm",
+      "paper": "2L",
+      "paper_mm": [
+        127.0,
+        178.0
       ],
-      "scale": 0.6,
-      "upscaled": false,
-      "crop_if_cover": {
-        "left_mm": 0.1,
-        "top_mm": 0.0,
-        "right_mm": 0.1,
-        "bottom_mm": 0.0
-      }
+      "dpi": 300,
+      "output_px": [
+        1500,
+        2102
+      ],
+      "margins_mm": {
+        "left": 2,
+        "right": 2,
+        "top": 3,
+        "bottom": 3
+      },
+      "card_mm": [
+        61.5,
+        86.0
+      ],
+      "output": "print_2.jpg",
+      "preview": "preview_2.jpg",
+      "quadrants": [
+        {
+          "index": 1,
+          "position": "左上",
+          "source": "1.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.58,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.1,
+            "top_mm": 0.0,
+            "right_mm": 0.1,
+            "bottom_mm": 0.0
+          },
+          "cell_px": [
+            726,
+            1016
+          ],
+          "card_mm": [
+            61.5,
+            86.0
+          ]
+        },
+        {
+          "index": 2,
+          "position": "右上",
+          "source": "2.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.58,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.1,
+            "top_mm": 0.0,
+            "right_mm": 0.1,
+            "bottom_mm": 0.0
+          },
+          "cell_px": [
+            726,
+            1016
+          ],
+          "card_mm": [
+            61.5,
+            86.0
+          ]
+        },
+        {
+          "index": 3,
+          "position": "左下",
+          "source": "3.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.58,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.1,
+            "top_mm": 0.0,
+            "right_mm": 0.1,
+            "bottom_mm": 0.0
+          },
+          "cell_px": [
+            726,
+            1016
+          ],
+          "card_mm": [
+            61.5,
+            86.0
+          ]
+        },
+        {
+          "index": 4,
+          "position": "右下",
+          "source": "4.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.58,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.1,
+            "top_mm": 0.0,
+            "right_mm": 0.1,
+            "bottom_mm": 0.0
+          },
+          "cell_px": [
+            726,
+            1016
+          ],
+          "card_mm": [
+            61.5,
+            86.0
+          ]
+        }
+      ]
     },
     {
-      "index": 3,
-      "position": "左下",
-      "source": "3.jpg",
-      "source_px": [
-        1260,
-        1760
+      "id": "3",
+      "label": "左右3mm・上下4.5mm",
+      "paper": "2L",
+      "paper_mm": [
+        127.0,
+        178.0
       ],
-      "scale": 0.6,
-      "upscaled": false,
-      "crop_if_cover": {
-        "left_mm": 0.1,
-        "top_mm": 0.0,
-        "right_mm": 0.1,
-        "bottom_mm": 0.0
-      }
+      "dpi": 300,
+      "output_px": [
+        1500,
+        2102
+      ],
+      "margins_mm": {
+        "left": 3,
+        "right": 3,
+        "top": 4.5,
+        "bottom": 4.5
+      },
+      "card_mm": [
+        60.5,
+        84.5
+      ],
+      "output": "print_3.jpg",
+      "preview": "preview_3.jpg",
+      "quadrants": [
+        {
+          "index": 1,
+          "position": "左上",
+          "source": "1.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.57,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.0,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            715,
+            998
+          ],
+          "card_mm": [
+            60.5,
+            84.5
+          ]
+        },
+        {
+          "index": 2,
+          "position": "右上",
+          "source": "2.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.57,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.0,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            715,
+            998
+          ],
+          "card_mm": [
+            60.5,
+            84.5
+          ]
+        },
+        {
+          "index": 3,
+          "position": "左下",
+          "source": "3.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.57,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.0,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            715,
+            998
+          ],
+          "card_mm": [
+            60.5,
+            84.5
+          ]
+        },
+        {
+          "index": 4,
+          "position": "右下",
+          "source": "4.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.57,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.0,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            715,
+            998
+          ],
+          "card_mm": [
+            60.5,
+            84.5
+          ]
+        }
+      ]
     },
     {
-      "index": 4,
-      "position": "右下",
-      "source": "4.jpg",
-      "source_px": [
-        1260,
-        1760
+      "id": "4",
+      "label": "左右4mm・上下6mm",
+      "paper": "2L",
+      "paper_mm": [
+        127.0,
+        178.0
       ],
-      "scale": 0.6,
-      "upscaled": false,
-      "crop_if_cover": {
-        "left_mm": 0.1,
-        "top_mm": 0.0,
-        "right_mm": 0.1,
-        "bottom_mm": 0.0
-      }
+      "dpi": 300,
+      "output_px": [
+        1500,
+        2102
+      ],
+      "margins_mm": {
+        "left": 4,
+        "right": 4,
+        "top": 6,
+        "bottom": 6
+      },
+      "card_mm": [
+        59.5,
+        83.0
+      ],
+      "output": "print_4.jpg",
+      "preview": "preview_4.jpg",
+      "quadrants": [
+        {
+          "index": 1,
+          "position": "左上",
+          "source": "1.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.56,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.1,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            703,
+            980
+          ],
+          "card_mm": [
+            59.5,
+            83.0
+          ]
+        },
+        {
+          "index": 2,
+          "position": "右上",
+          "source": "2.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.56,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.1,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            703,
+            980
+          ],
+          "card_mm": [
+            59.5,
+            83.0
+          ]
+        },
+        {
+          "index": 3,
+          "position": "左下",
+          "source": "3.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.56,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.1,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            703,
+            980
+          ],
+          "card_mm": [
+            59.5,
+            83.0
+          ]
+        },
+        {
+          "index": 4,
+          "position": "右下",
+          "source": "4.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.56,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.1,
+            "right_mm": 0.0,
+            "bottom_mm": 0.1
+          },
+          "cell_px": [
+            703,
+            980
+          ],
+          "card_mm": [
+            59.5,
+            83.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "左右5mm・上下7.5mm",
+      "paper": "2L",
+      "paper_mm": [
+        127.0,
+        178.0
+      ],
+      "dpi": 300,
+      "output_px": [
+        1500,
+        2102
+      ],
+      "margins_mm": {
+        "left": 5,
+        "right": 5,
+        "top": 7.5,
+        "bottom": 7.5
+      },
+      "card_mm": [
+        58.5,
+        81.4
+      ],
+      "output": "print_5.jpg",
+      "preview": "preview_5.jpg",
+      "quadrants": [
+        {
+          "index": 1,
+          "position": "左上",
+          "source": "1.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.55,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            691,
+            962
+          ],
+          "card_mm": [
+            58.5,
+            81.4
+          ]
+        },
+        {
+          "index": 2,
+          "position": "右上",
+          "source": "2.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.55,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            691,
+            962
+          ],
+          "card_mm": [
+            58.5,
+            81.4
+          ]
+        },
+        {
+          "index": 3,
+          "position": "左下",
+          "source": "3.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.55,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            691,
+            962
+          ],
+          "card_mm": [
+            58.5,
+            81.4
+          ]
+        },
+        {
+          "index": 4,
+          "position": "右下",
+          "source": "4.jpg",
+          "source_px": [
+            1260,
+            1760
+          ],
+          "scale": 0.55,
+          "upscaled": false,
+          "crop_if_cover": {
+            "left_mm": 0.0,
+            "top_mm": 0.2,
+            "right_mm": 0.0,
+            "bottom_mm": 0.2
+          },
+          "cell_px": [
+            691,
+            962
+          ],
+          "card_mm": [
+            58.5,
+            81.4
+          ]
+        }
+      ]
     }
   ]
 }

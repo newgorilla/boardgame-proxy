@@ -2,7 +2,13 @@
   "paper": "2L",
   "dpi": 300,
   "fit": "cover",
-  "margin_mm": 0,
   "background": "#ffffff",
-  "jpeg_quality": 95
+  "jpeg_quality": 95,
+  "variants": [
+    {"id": "1", "label": "左右1mm・上下2mm", "left": 1, "right": 1, "top": 2, "bottom": 2},
+    {"id": "2", "label": "左右2mm・上下3mm", "left": 2, "right": 2, "top": 3, "bottom": 3},
+    {"id": "3", "label": "左右3mm・上下4.5mm", "left": 3, "right": 3, "top": 4.5, "bottom": 4.5},
+    {"id": "4", "label": "左右4mm・上下6mm", "left": 4, "right": 4, "top": 6, "bottom": 6},
+    {"id": "5", "label": "左右5mm・上下7.5mm", "left": 5, "right": 5, "top": 7.5, "bottom": 7.5}
+  ]
 }

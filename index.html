@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>プロキシ印刷（2L判 4面付け）</title>
+<title>プロキシ印刷（2L判 4面付け・余白テスト）</title>
 <style>
   :root { color-scheme: light dark; }
   body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -11,48 +11,44 @@
   h1 { font-size: 1.35rem; margin: 0 0 6px; }
   p { margin: 6px 0; }
   .muted { opacity: .72; font-size: .92rem; }
-  .preview { width: 100%; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); display: block; margin: 14px 0; }
-  .dl { display: block; text-align: center; text-decoration: none; padding: 18px 10px;
-        border-radius: 12px; border: 1px solid rgba(127,127,127,.4); font-weight: 700; font-size: 1.08rem; margin: 14px 0; }
-  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(127,127,127,.3); margin: 12px 0; }
+  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(127,127,127,.3); margin: 14px 0; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .card img { width: 100%; border-radius: 8px; border: 1px solid rgba(127,127,127,.35); display: block; margin: 10px 0; }
+  .dl { display: block; text-align: center; text-decoration: none; padding: 14px 10px;
+        border-radius: 12px; border: 1px solid rgba(127,127,127,.4); font-weight: 700; margin: 8px 0; }
   .warn { color: #c2410c; font-weight: 600; }
   code { font-size: .95em; }
 </style>
 </head>
 <body>
-<h1>プロキシ印刷：2L判 1枚（2×2）</h1>
-<p class="muted">images/ の 4 枚を 2×2 に並べた、2L判（127×178mm・300dpi = 1500×2102px）ちょうどの印刷用画像 1 枚です。配置は 1=左上、2=右上、3=左下、4=右下。</p>
+<h1>プロキシ印刷：2L判 1枚（2×2）余白テスト</h1>
+<p class="muted">images/ の 4 枚を 2×2 に並べた 2L判（127×178mm・300dpi = 1500×2102px）の印刷用画像です。配置は 1=左上、2=右上、3=左下、4=右下。余白の違うパターンを並べているので、印刷してカットされずに残る一番大きいものを選んでください。</p>
 
 <div id="status" class="card">読み込み中…</div>
-<img id="preview" class="preview" alt="2×2のプレビュー" style="display:none">
-
-<a class="dl" id="dl" href="out/print.jpg" download="プロキシ 2L 4面付け.jpg">印刷用画像を保存（2L判）</a>
-<p class="muted">iPhone/iPad ではボタンをタップするとダウンロード →「写真」に保存できます。コンビニのプリントアプリではサイズ「2L判」・フチなしを選んでください（中央で4分割してカードにします）。</p>
-
-<div class="card" id="report"></div>
+<div id="variants"></div>
 
 <script>
 const t = Date.now();
 fetch('out/report.json?t=' + t, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(rep => {
   const st = document.getElementById('status');
-  if (!rep || !rep.output) {
+  const box = document.getElementById('variants');
+  if (!rep || !rep.variants) {
     st.textContent = 'まだ画像がありません。images/ に 1〜4 の名前で画像を入れると、自動で作成されます。';
     return;
   }
-  st.innerHTML = `作成済み：<b>${rep.paper}（${rep.paper_mm[0]}×${rep.paper_mm[1]}mm）1枚・2×2</b> / ${rep.output_px[0]}×${rep.output_px[1]}px（${rep.dpi}dpi）`;
-  const img = document.getElementById('preview');
-  img.src = 'out/preview.jpg?t=' + t;
-  img.style.display = 'block';
-  document.getElementById('dl').href = 'out/print.jpg?t=' + t;
-  const rows = rep.quadrants.map(q => {
-    const c = q.crop_if_cover || { left_mm:0, top_mm:0, right_mm:0, bottom_mm:0 };
-    const mm = [c.left_mm, c.top_mm, c.right_mm, c.bottom_mm];
-    const maxCrop = Math.max(...mm);
-    const up = q.upscaled ? ' <span class="warn">拡大されているので粗くなります</span>' : '';
-    return `<div>${q.index} ${q.position}：<code>${q.source}</code>（${q.source_px[0]}×${q.source_px[1]}px）` +
-           ` 切り落とし 左${mm[0]} 上${mm[1]} 右${mm[2]} 下${mm[3]}mm${maxCrop >= 3 ? ' <span class="warn">（切り落としが大きめ）</span>' : ''}${up}</div>`;
+  st.innerHTML = `作成済み：${rep.paper}（${rep.paper_mm[0]}×${rep.paper_mm[1]}mm） / ${rep.dpi}dpi（${rep.variants[0].output_px[0]}×${rep.variants[0].output_px[1]}px）`;
+  box.innerHTML = rep.variants.map(v => {
+    const m = v.margins_mm;
+    const q = v.quadrants[0];
+    const c = q.crop_if_cover || {left_mm:0,top_mm:0,right_mm:0,bottom_mm:0};
+    const maxCrop = Math.max(c.left_mm, c.top_mm, c.right_mm, c.bottom_mm);
+    return `<div class="card">
+      <h2>パターン${v.id}：${v.label}</h2>
+      <div>カード約 <b>${v.card_mm[0]}×${v.card_mm[1]}mm</b>（元画像から切り落とし 左${c.left_mm} 上${c.top_mm} 右${c.right_mm} 下${c.bottom_mm}mm${maxCrop >= 3 ? ' <span class="warn">切り落とし大きめ</span>' : ''}${q.upscaled ? ' <span class="warn">拡大</span>' : ''}）</div>
+      <img src="out/${v.preview}?t=${t}" alt="パターン${v.id}のプレビュー" loading="lazy">
+      <a class="dl" href="out/${v.output}?t=${t}" download="プロキシ 2L パターン${v.id}（${v.label}）.jpg">パターン${v.id}を保存（2L判）</a>
+    </div>`;
   }).join('');
-  document.getElementById('report').innerHTML = rows;
 }).catch(() => {
   document.getElementById('status').textContent = 'まだ画像がありません。images/ に 1〜4 の名前で画像を入れると、自動で作成されます。';
 });
