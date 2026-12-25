@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""4枚の画像を 2×2 に並べ、コンビニの写真プリント（2L判）用に
-正確なサイズのファイルを作るスクリプト。
+"""4枚の画像を 2×2 に並べ、1 枚の 2L 判印刷用画像にまとめるスクリプト。
 
-images/ に 1, 2, 3, 4 の名前（または左上・右上・左下・右下）で画像を置くと、
-out/ に 2L判ちょうどの 4 枚（print_1〜4.jpg）と、並べた確認用プレビュー
-（preview.jpg）を出力する。
+images/ に 1, 2, 3, 4 の名前で画像を置くと、
+out/print.jpg に 2L判ちょうど（300dpi で 1500×2102px）の 1 枚の画像を出力する。
+配置は 1=左上, 2=右上, 3=左下, 4=右下。
 """
 import json
 import re
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -22,6 +21,7 @@ PAPERS_MM = {
 }
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 POSITIONS = [(0, 0), (1, 0), (0, 1), (1, 1)]  # 左上, 右上, 左下, 右下
+POS_LABELS = ["左上", "右上", "左下", "右下"]
 
 
 def natural_key(p: Path):
@@ -49,6 +49,9 @@ def main():
     if cw <= 0 or ch <= 0:
         raise SystemExit("margin_mm が大きすぎます")
 
+    cell_w, cell_h = cw // 2, ch // 2
+    cell_w2, cell_h2 = cw - cell_w, ch - cell_h  # 端数は右列/下段に入れる
+
     src_dir = ROOT / "images"
     files = sorted(
         [p for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in EXTS],
@@ -67,24 +70,30 @@ def main():
         "dpi": dpi,
         "output_px": [W, H],
         "content_px": [cw, ch],
+        "cell_px": [cell_w, cell_h],
         "margin_mm": margin_mm,
+        "layout": "2x2",
+        "output": "print.jpg",
         "quadrants": [],
     }
-    cells = []
+
+    page = Image.new("RGB", (W, H), bg)
     for i, (path, (gx, gy)) in enumerate(zip(files, POSITIONS), start=1):
+        tw = cell_w if gx == 0 else cell_w2
+        th = cell_h if gy == 0 else cell_h2
         with Image.open(path) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")
             iw, ih = im.size
             if fit == "contain":
-                canvas = Image.new("RGB", (cw, ch), bg)
-                scale = min(cw / iw, ch / ih)
+                canvas = Image.new("RGB", (tw, th), bg)
+                scale = min(tw / iw, th / ih)
                 nw, nh = max(1, round(iw * scale)), max(1, round(ih * scale))
                 resized = im.resize((nw, nh), Image.LANCZOS)
-                canvas.paste(resized, ((cw - nw) // 2, (ch - nh) // 2))
+                canvas.paste(resized, ((tw - nw) // 2, (th - nh) // 2))
                 cell = canvas
                 crop = None
-            else:  # cover: 中央を基準に用紙比率へ切り抜き
-                target_ratio = cw / ch
+            else:  # cover: 中央を基準にマス比率へ切り抜き
+                target_ratio = tw / th
                 src_ratio = iw / ih
                 if src_ratio > target_ratio:
                     new_w = round(ih * target_ratio)
@@ -94,49 +103,47 @@ def main():
                     new_h = round(iw / target_ratio)
                     top = (ih - new_h) // 2
                     box = (0, top, iw, top + new_h)
-                cell = im.crop(box).resize((cw, ch), Image.LANCZOS)
-                # 用紙の各辺で何 mm 分が切り落とされるかの目安
+                cell = im.crop(box).resize((tw, th), Image.LANCZOS)
+                # マスの各辺で何 mm 分が切り落とされるかの目安
                 crop = {
-                    "left_mm": round(box[0] / iw * w_mm, 1),
-                    "top_mm": round(box[1] / ih * h_mm, 1),
-                    "right_mm": round((iw - box[2]) / iw * w_mm, 1),
-                    "bottom_mm": round((ih - box[3]) / ih * h_mm, 1),
+                    "left_mm": round(box[0] / iw * (w_mm / 2), 1),
+                    "top_mm": round(box[1] / ih * (h_mm / 2), 1),
+                    "right_mm": round((iw - box[2]) / iw * (w_mm / 2), 1),
+                    "bottom_mm": round((ih - box[3]) / ih * (h_mm / 2), 1),
                 }
-        page = Image.new("RGB", (W, H), bg)
-        page.paste(cell, (margin, margin))
-        out_path = out_dir / f"print_{i}.jpg"
-        page.save(out_path, "JPEG", quality=quality, subsampling=0, dpi=(dpi, dpi))
-        cells.append(cell)
-        upscale = round(max(cw / iw, ch / ih), 2)
+        x = margin + (0 if gx == 0 else cell_w)
+        y = margin + (0 if gy == 0 else cell_h)
+        page.paste(cell, (x, y))
+        upscale = round(max(tw / iw, th / ih), 2)
         report["quadrants"].append({
             "index": i,
-            "position": ["左上", "右上", "左下", "右下"][i - 1],
+            "position": POS_LABELS[i - 1],
             "source": path.name,
             "source_px": [iw, ih],
             "scale": upscale,
             "upscaled": upscale > 1.5,
             "crop_if_cover": crop,
-            "output": out_path.name,
         })
-        note = "（拡大）" if upscale > 1.5 else ""
-        print(f"{path.name} -> {out_path.name}  {W}x{H}px  scale={upscale}x {note}")
+        print(f"{path.name} -> {POS_LABELS[i - 1]} ({x},{y}) {tw}x{th}px  scale={upscale}x")
 
-    # 確認用プレビュー（2×2 に並べ、順番の番号を左上に薄く添える）
-    pw, ph = 600, round(600 * ch / cw)
-    preview = Image.new("RGB", (pw * 2 + 4, ph * 2 + 4), "#222222")
-    draw = ImageDraw.Draw(preview)
-    for i, (cell, (gx, gy)) in enumerate(zip(cells, POSITIONS)):
-        thumb = cell.resize((pw, ph), Image.LANCZOS)
-        x, y = gx * (pw + 4), gy * (ph + 4)
-        preview.paste(thumb, (x, y))
-        draw.rectangle([x + 8, y + 8, x + 58, y + 58], fill="#000000")
-        draw.text((x + 26, y + 20), str(i + 1), fill="#ffffff")
-    preview.save(out_dir / "preview.jpg", "JPEG", quality=88)
+    out_path = out_dir / "print.jpg"
+    page.save(out_path, "JPEG", quality=quality, subsampling=0, dpi=(dpi, dpi))
+    # 確認用の小さめプレビュー
+    pw = 700
+    ph = round(pw * H / W)
+    page.resize((pw, ph), Image.LANCZOS).save(out_dir / "preview.jpg", "JPEG", quality=88)
+
+    # 旧（1枚ずつ別ページ）の出力が残っていれば片付ける
+    for old in ["print_1.jpg", "print_2.jpg", "print_3.jpg", "print_4.jpg"]:
+        p = out_dir / old
+        if p.exists():
+            p.unlink()
+            print(f"removed old {old}")
 
     (out_dir / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"done: {out_dir}  (preview.jpg, print_1..4.jpg, report.json)")
+    print(f"done: {out_path}  {W}x{H}px")
 
 
 if __name__ == "__main__":

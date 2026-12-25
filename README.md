@@ -1,20 +1,22 @@
-# プロキシ印刷（2L判 × 4枚）
+# プロキシ印刷（2L判 1枚に4面付け）
 
 4 枚の画像を 2×2 に並べ、コンビニの写真プリント 2L判（127×178mm）に
-正確に収まる印刷用ファイルを自動作成します。
+正確に収まる印刷用画像 1 枚を自動作成します。
 
 ## 使い方
 
 1. `images/` に 4 枚の画像を入れる（ファイル名の順に **1 左上 → 2 右上 → 3 左下 → 4 右下**）。
-   例：`1.png`, `2.png`, `3.png`, `4.png`（GitHub の Add file → Upload files からアップロード）。
+   例：`1.jpg`, `2.jpg`, `3.jpg`, `4.jpg`（GitHub の Add file → Upload files からアップロード）。
+   同じ画像を 4 枚並べたいときは、同じ画像を 1〜4 の名前で 4 つ入れる。
 2. アップロードすると GitHub Actions が自動で処理し、`out/` が更新されます。
-3. 公開ページ <https://newgorilla.github.io/boardgame-proxy/> を開いて、4 枚を保存（「写真」に保存）。
+3. 公開ページ <https://newgorilla.github.io/boardgame-proxy/> を開いて、印刷用画像（`out/print.jpg`）を保存（「写真」に保存）。
 4. コンビニのプリントアプリでサイズ **2L判**・**フチなし** を選んで印刷。
+   印刷後、中央で 2×2 に4分割するとカード 4 枚になります。
 
 ## 出力
 
-- `out/print_1.jpg` 〜 `out/print_4.jpg`：2L判ちょうど（300dpi で 1500×2102px）
-- `out/preview.jpg`：2×2 の確認用プレビュー（番号入り）
+- `out/print.jpg`：2L判ちょうど（300dpi で 1500×2102px）の 1 枚の画像（2×2）
+- `out/preview.jpg`：確認用プレビュー
 - `out/report.json`：各画像の拡大率・切り落とし量の記録
 
 ## 設定（`config.json`）

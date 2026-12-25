@@ -13,7 +13,13 @@
     1500,
     2102
   ],
+  "cell_px": [
+    750,
+    1051
+  ],
   "margin_mm": 0.0,
+  "layout": "2x2",
+  "output": "print.jpg",
   "quadrants": [
     {
       "index": 1,
@@ -23,15 +29,14 @@
         1260,
         1760
       ],
-      "scale": 1.19,
+      "scale": 0.6,
       "upscaled": false,
       "crop_if_cover": {
-        "left_mm": 0.2,
+        "left_mm": 0.1,
         "top_mm": 0.0,
-        "right_mm": 0.2,
+        "right_mm": 0.1,
         "bottom_mm": 0.0
-      },
-      "output": "print_1.jpg"
+      }
     },
     {
       "index": 2,
@@ -41,15 +46,14 @@
         1260,
         1760
       ],
-      "scale": 1.19,
+      "scale": 0.6,
       "upscaled": false,
       "crop_if_cover": {
-        "left_mm": 0.2,
+        "left_mm": 0.1,
         "top_mm": 0.0,
-        "right_mm": 0.2,
+        "right_mm": 0.1,
         "bottom_mm": 0.0
-      },
-      "output": "print_2.jpg"
+      }
     },
     {
       "index": 3,
@@ -59,15 +63,14 @@
         1260,
         1760
       ],
-      "scale": 1.19,
+      "scale": 0.6,
       "upscaled": false,
       "crop_if_cover": {
-        "left_mm": 0.2,
+        "left_mm": 0.1,
         "top_mm": 0.0,
-        "right_mm": 0.2,
+        "right_mm": 0.1,
         "bottom_mm": 0.0
-      },
-      "output": "print_3.jpg"
+      }
     },
     {
       "index": 4,
@@ -77,15 +80,14 @@
         1260,
         1760
       ],
-      "scale": 1.19,
+      "scale": 0.6,
       "upscaled": false,
       "crop_if_cover": {
-        "left_mm": 0.2,
+        "left_mm": 0.1,
         "top_mm": 0.0,
-        "right_mm": 0.2,
+        "right_mm": 0.1,
         "bottom_mm": 0.0
-      },
-      "output": "print_4.jpg"
+      }
     }
   ]
 }
