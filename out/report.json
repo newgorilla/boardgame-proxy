@@ -1,0 +1,91 @@
+{
+  "paper": "2L",
+  "paper_mm": [
+    127.0,
+    178.0
+  ],
+  "dpi": 300,
+  "output_px": [
+    1500,
+    2102
+  ],
+  "content_px": [
+    1500,
+    2102
+  ],
+  "margin_mm": 0.0,
+  "quadrants": [
+    {
+      "index": 1,
+      "position": "左上",
+      "source": "1.jpg",
+      "source_px": [
+        1260,
+        1760
+      ],
+      "scale": 1.19,
+      "upscaled": false,
+      "crop_if_cover": {
+        "left_mm": 0.2,
+        "top_mm": 0.0,
+        "right_mm": 0.2,
+        "bottom_mm": 0.0
+      },
+      "output": "print_1.jpg"
+    },
+    {
+      "index": 2,
+      "position": "右上",
+      "source": "2.jpg",
+      "source_px": [
+        1260,
+        1760
+      ],
+      "scale": 1.19,
+      "upscaled": false,
+      "crop_if_cover": {
+        "left_mm": 0.2,
+        "top_mm": 0.0,
+        "right_mm": 0.2,
+        "bottom_mm": 0.0
+      },
+      "output": "print_2.jpg"
+    },
+    {
+      "index": 3,
+      "position": "左下",
+      "source": "3.jpg",
+      "source_px": [
+        1260,
+        1760
+      ],
+      "scale": 1.19,
+      "upscaled": false,
+      "crop_if_cover": {
+        "left_mm": 0.2,
+        "top_mm": 0.0,
+        "right_mm": 0.2,
+        "bottom_mm": 0.0
+      },
+      "output": "print_3.jpg"
+    },
+    {
+      "index": 4,
+      "position": "右下",
+      "source": "4.jpg",
+      "source_px": [
+        1260,
+        1760
+      ],
+      "scale": 1.19,
+      "upscaled": false,
+      "crop_if_cover": {
+        "left_mm": 0.2,
+        "top_mm": 0.0,
+        "right_mm": 0.2,
+        "bottom_mm": 0.0
+      },
+      "output": "print_4.jpg"
+    }
+  ]
+}
