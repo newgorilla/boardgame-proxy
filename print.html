@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プロキシ印刷：全カード（B01〜B49）2Lシート</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         margin: 0; padding: 20px; line-height: 1.6; max-width: 760px; margin-inline: auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .muted { opacity: .72; font-size: .92rem; }
+  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(127,127,127,.3); margin: 14px 0; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .card img { width: 100%; border-radius: 8px; border: 1px solid rgba(127,127,127,.35); display: block; margin: 10px 0; }
+  .dl { display: block; text-align: center; text-decoration: none; padding: 14px 10px;
+        border-radius: 12px; border: 1px solid rgba(127,127,127,.4); font-weight: 700; margin: 8px 0; }
+  .top { display: block; text-align: center; text-decoration: none; padding: 12px 10px;
+        border-radius: 12px; border: 1px solid rgba(127,127,127,.4); font-weight: 700; margin: 8px 0; }
+  code { font-size: .95em; }
+</style>
+</head>
+<body>
+<h1>全カード（B01〜B49）の2L印刷シート</h1>
+<p class="muted">B01〜B49 の49種を 2L判（127×178mm・300dpi = 1500×2102px）に4面付けした印刷用シートです。B01〜B16は2枚ずつ、B17〜B49は1枚ずつの計65面（17シート）。余白は上6mm・下3mm・左3mm・右4mmです。QRは各カード左下。</p>
+<div id="status" class="card">読み込み中…</div>
+<div id="links"></div>
+<div id="sheets"></div>
+<script>
+const t = Date.now();
+fetch('print/manifest.json?t=' + t, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => {
+  const st = document.getElementById('status');
+  const box = document.getElementById('sheets');
+  const links = document.getElementById('links');
+  if (!m || !m.sheets) {
+    st.textContent = 'まだシートがありません。';
+    return;
+  }
+  st.innerHTML = `全${m.sheets.length}シート（${m.paper}・${m.px[0]}×${m.px[1]}px）`;
+  links.innerHTML = `<a class="top" href="print/sheets.zip?t=${t}" download="プロキシ 2L シート 全17枚.zip">全シートをまとめて保存（zip）</a>`;
+  box.innerHTML = m.sheets.map(s => {
+    const count = {};
+    s.cards.forEach(c => count[c] = (count[c] || 0) + 1);
+    const label = Object.entries(count).map(([c, n]) => n > 1 ? `${c}×${n}` : c).join('・');
+    const no = String(s.sheet).padStart(2, '0');
+    return `<div class="card">
+      <h2>シート${no}：${label}</h2>
+      <img src="print/preview_${no}.jpg?t=${t}" alt="シート${no}のプレビュー" loading="lazy">
+      <a class="dl" href="print/${s.file}?t=${t}" download="プロキシ 2L シート${no}（${label}）.jpg">シート${no}を保存（2L判）</a>
+    </div>`;
+  }).join('');
+}).catch(() => {
+  document.getElementById('status').textContent = 'まだシートがありません。';
+});
+</script>
+</body>
+</html>

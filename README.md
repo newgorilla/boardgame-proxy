@@ -35,3 +35,10 @@
 pip install pillow
 python compose.py
 ```
+
+## 全カードの印刷シート（print/）
+
+B01〜B49 の49種を 2L判4面付けにした印刷用シート（17枚）は
+<https://newgorilla.github.io/boardgame-proxy/print.html> にあります。
+B01〜B16は2枚ずつ、B17〜B49は1枚ずつ（計65面）。QRは各カード左下に焼き込み済み。
+`print/manifest.json` に各シートのカードの並び（左上→右上→左下→右下）を記録。

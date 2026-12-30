@@ -1,0 +1,182 @@
+{
+ "paper": "2L",
+ "px": [
+  1500,
+  2102
+ ],
+ "margins_mm": {
+  "left": 3,
+  "right": 4,
+  "top": 6,
+  "bottom": 3
+ },
+ "sheets": [
+  {
+   "sheet": 1,
+   "file": "sheet_01.jpg",
+   "cards": [
+    "B01",
+    "B01",
+    "B02",
+    "B02"
+   ]
+  },
+  {
+   "sheet": 2,
+   "file": "sheet_02.jpg",
+   "cards": [
+    "B03",
+    "B03",
+    "B04",
+    "B04"
+   ]
+  },
+  {
+   "sheet": 3,
+   "file": "sheet_03.jpg",
+   "cards": [
+    "B05",
+    "B05",
+    "B06",
+    "B06"
+   ]
+  },
+  {
+   "sheet": 4,
+   "file": "sheet_04.jpg",
+   "cards": [
+    "B07",
+    "B07",
+    "B08",
+    "B08"
+   ]
+  },
+  {
+   "sheet": 5,
+   "file": "sheet_05.jpg",
+   "cards": [
+    "B09",
+    "B09",
+    "B10",
+    "B10"
+   ]
+  },
+  {
+   "sheet": 6,
+   "file": "sheet_06.jpg",
+   "cards": [
+    "B11",
+    "B11",
+    "B12",
+    "B12"
+   ]
+  },
+  {
+   "sheet": 7,
+   "file": "sheet_07.jpg",
+   "cards": [
+    "B13",
+    "B13",
+    "B14",
+    "B14"
+   ]
+  },
+  {
+   "sheet": 8,
+   "file": "sheet_08.jpg",
+   "cards": [
+    "B15",
+    "B15",
+    "B16",
+    "B16"
+   ]
+  },
+  {
+   "sheet": 9,
+   "file": "sheet_09.jpg",
+   "cards": [
+    "B17",
+    "B18",
+    "B19",
+    "B20"
+   ]
+  },
+  {
+   "sheet": 10,
+   "file": "sheet_10.jpg",
+   "cards": [
+    "B21",
+    "B22",
+    "B23",
+    "B24"
+   ]
+  },
+  {
+   "sheet": 11,
+   "file": "sheet_11.jpg",
+   "cards": [
+    "B25",
+    "B26",
+    "B27",
+    "B28"
+   ]
+  },
+  {
+   "sheet": 12,
+   "file": "sheet_12.jpg",
+   "cards": [
+    "B29",
+    "B30",
+    "B31",
+    "B32"
+   ]
+  },
+  {
+   "sheet": 13,
+   "file": "sheet_13.jpg",
+   "cards": [
+    "B33",
+    "B34",
+    "B35",
+    "B36"
+   ]
+  },
+  {
+   "sheet": 14,
+   "file": "sheet_14.jpg",
+   "cards": [
+    "B37",
+    "B38",
+    "B39",
+    "B40"
+   ]
+  },
+  {
+   "sheet": 15,
+   "file": "sheet_15.jpg",
+   "cards": [
+    "B41",
+    "B42",
+    "B43",
+    "B44"
+   ]
+  },
+  {
+   "sheet": 16,
+   "file": "sheet_16.jpg",
+   "cards": [
+    "B45",
+    "B46",
+    "B47",
+    "B48"
+   ]
+  },
+  {
+   "sheet": 17,
+   "file": "sheet_17.jpg",
+   "cards": [
+    "B49"
+   ]
+  }
+ ]
+}
